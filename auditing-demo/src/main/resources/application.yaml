@@ -1,0 +1,53 @@
+server:
+  port: 9002
+  servlet:
+    context-path: /auditing-demo
+
+spring:
+  application:
+    name: auditing-demo
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/medical_insurance
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 5
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        multiTenancy: DATABASE
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        envers:
+          audit_table_suffix: _aud
+          revision_field_name: rev
+          revision_type_field_name: revtype
+          store_data_at_delete: true  # Audit deleted entities
+      org:
+        hibernate:
+          envers:
+            global_with_modified_flag: true
+            modified_flag_suffix: _MOD
+
+# Example tenant database configurations (in prod, externalize to secrets manager)
+tenants:
+  insurer1:
+    url: jdbc:postgresql://localhost:5432/insurer1_db
+    username: user_insurer1
+    password: pass_insurer1
+  insurer2:
+    url: jdbc:postgresql://localhost:5432/insurer2_db
+    username: user_insurer2
+    password: pass_insurer2
+
+# Enable debug logging for tenant resolver/provider and application packages
+logging:
+  level:
+    com.application.auditing_demo.config: DEBUG
+    com.application.auditing_demo: INFO

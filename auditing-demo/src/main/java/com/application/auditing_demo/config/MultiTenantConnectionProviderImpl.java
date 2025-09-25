@@ -14,7 +14,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.zaxxer.hikari.HikariDataSource;
-
+/*
+* Hold datasource creds per tenant and expose them*/
 @Component
 public class MultiTenantConnectionProviderImpl implements MultiTenantConnectionProvider<String> {
     private final Map<String, DataSource> dataSources = new HashMap<>();

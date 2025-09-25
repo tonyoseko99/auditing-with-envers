@@ -16,6 +16,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.Map;
 
+/*for applying sql migrations,
+*
+* TODO: adopt flyway for custom migrations*/
 @Component
 public class TenantSchemaInitializer implements ApplicationListener<ContextRefreshedEvent> {
     private static final Logger log = LoggerFactory.getLogger(TenantSchemaInitializer.class);

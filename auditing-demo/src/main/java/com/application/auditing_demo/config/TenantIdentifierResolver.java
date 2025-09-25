@@ -7,6 +7,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
+/*
+* get tenant id from incoming http headers*/
 @Component
 public class TenantIdentifierResolver implements CurrentTenantIdentifierResolver<String> {
     private static final String DEFAULT_TENANT = "insurer1";  // Fallback tenant

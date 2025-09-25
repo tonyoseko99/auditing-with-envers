@@ -25,6 +25,7 @@ public class JpaConfig {
     @Autowired
     private DataSource dataSource; // default datasource managed by Spring Boot
 
+    /*configure em factory with hibernate multitenancy props*/
     @Bean
     public LocalContainerEntityManagerFactoryBean entityManagerFactory() {
         LocalContainerEntityManagerFactoryBean emf = new LocalContainerEntityManagerFactoryBean();
